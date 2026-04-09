@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>かわいい | 餃子クリエイター</title>
+  <style>
+    :root {
+      --cream: #EBDCC8;
+      --beige: #CBB9A4;
+      --brown: #A48D78;
+      --deep: #6f5847;
+      --white: #fffaf5;
+      --shadow: 0 10px 30px rgba(111, 88, 71, 0.12);
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --radius-sm: 14px;
+      --max-width: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+      color: var(--deep);
+      background:
+        radial-gradient(circle at top left, rgba(235, 220, 200, 0.95), transparent 35%),
+        radial-gradient(circle at right center, rgba(203, 185, 164, 0.35), transparent 25%),
+        linear-gradient(180deg, #fffaf6 0%, #f8f1ea 100%);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .gyoza-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.18;
+      background-image:
+        radial-gradient(ellipse 42px 24px at 12% 14%, var(--beige) 0 58%, transparent 59%),
+        radial-gradient(ellipse 42px 24px at 84% 18%, var(--cream) 0 58%, transparent 59%),
+        radial-gradient(ellipse 40px 22px at 20% 70%, var(--beige) 0 58%, transparent 59%),
+        radial-gradient(ellipse 40px 22px at 92% 78%, var(--cream) 0 58%, transparent 59%),
+        radial-gradient(ellipse 44px 24px at 55% 38%, var(--beige) 0 58%, transparent 59%);
+      filter: blur(1px);
+    }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max-width));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(255, 250, 245, 0.76);
+      border-bottom: 1px solid rgba(164, 141, 120, 0.18);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--cream), var(--beige));
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow);
+      font-size: 1.25rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(203, 185, 164, 0.22);
+      transition: 0.25s ease;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      background: var(--brown);
+      color: var(--white);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      padding: 52px 0 32px;
+    }
+
+    .hero-wrap {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .hero-card,
+    .intro-card,
+    .gallery-card,
+    .story-card,
+    .contact-card {
+      background: rgba(255, 250, 245, 0.82);
+      border: 1px solid rgba(164, 141, 120, 0.18);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 42px;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -20px;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(203, 185, 164, 0.4), transparent 65%);
+      z-index: -1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--cream);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 4vw, 4.8rem);
+      line-height: 1.06;
+      margin-bottom: 18px;
+      letter-spacing: 0.02em;
+    }
+
+    .lead {
+      font-size: 1.08rem;
+      max-width: 44ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      padding: 14px 20px;
+      border-radius: 999px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      transition: 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--deep);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    .btn-secondary {
+      background: rgba(203, 185, 164, 0.28);
+      color: var(--deep);
+    }
+
+    .btn-secondary:hover {
+      background: var(--beige);
+      transform: translateY(-2px);
+    }
+
+    .hero-notes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .note {
+      padding: 16px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(235,220,200,0.58), rgba(235,220,200,0.18));
+      border: 1px solid rgba(164, 141, 120, 0.15);
+    }
+
+    .note strong {
+      display: block;
+      font-size: 1.02rem;
+      margin-bottom: 4px;
+    }
+
+    .intro-card {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100%;
+    }
+
+    .portrait {
+      aspect-ratio: 4 / 5;
+      border-radius: 24px;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--beige), var(--cream));
+      position: relative;
+    }
+
+    .portrait-badge {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 250, 245, 0.86);
+      font-weight: 700;
+      backdrop-filter: blur(10px);
+    }
+
+    .mini-profile {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(235, 220, 200, 0.42);
+    }
+
+    section {
+      padding: 30px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .section-head p {
+      max-width: 48ch;
+    }
+
+    .gallery-card {
+      padding: 18px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .main-visual,
+    .sub-visual,
+    .product-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(203,185,164,0.65), rgba(235,220,200,0.92));
+      min-height: 240px;
+      isolation: isolate;
+    }
+
+    .main-visual {
+      min-height: 520px;
+    }
+
+    .sub-visual {
+      min-height: 520px;
+    }
+
+    .main-visual::after,
+    .sub-visual::after,
+    .product-item::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 35%, rgba(48, 35, 25, 0.54) 100%);
+      z-index: 1;
+    }
+
+    .caption {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      color: var(--white);
+      z-index: 2;
+    }
+
+    .caption span {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      font-size: 0.82rem;
+      margin-bottom: 8px;
+    }
+
+    .caption h3,
+    .caption h4 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+
+    .caption p {
+      font-size: 0.94rem;
+      opacity: 0.94;
+    }
+
+    .product-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .product-item {
+      min-height: 220px;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+      cursor: pointer;
+    }
+
+    .product-item:hover {
+      transform: translateY(-5px) rotate(-0.5deg);
+      box-shadow: 0 18px 38px rgba(111, 88, 71, 0.18);
+    }
+
+    .steam-strip {
+      margin-top: 14px;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: linear-gradient(90deg, rgba(235,220,200,0.7), rgba(203,185,164,0.38), rgba(235,220,200,0.7));
+      overflow: hidden;
+      position: relative;
+    }
+
+    .steam-strip span {
+      display: inline-block;
+      white-space: nowrap;
+      animation: steam 18s linear infinite;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+
+    @keyframes steam {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .story-card,
+    .contact-card {
+      padding: 28px;
+    }
+
+    .story-points {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .story-points li {
+      list-style: none;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(203, 185, 164, 0.2);
+    }
+
+    .quote {
+      font-size: clamp(1.3rem, 2vw, 1.8rem);
+      line-height: 1.6;
+      padding: 24px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(235,220,200,0.72), rgba(203,185,164,0.28));
+      margin-top: 18px;
+      position: relative;
+    }
+
+    .quote::before {
+      content: "🥟";
+      position: absolute;
+      right: 18px;
+      top: 16px;
+      font-size: 2rem;
+      opacity: 0.3;
+    }
+
+    .contact-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: var(--cream);
+      font-weight: 700;
+    }
+
+    footer {
+      padding: 24px 0 42px;
+      text-align: center;
+      color: rgba(111, 88, 71, 0.72);
+    }
+
+    .floating-gyoza {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 66px;
+      height: 66px;
+      border: none;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--cream), var(--beige));
+      box-shadow: 0 16px 30px rgba(111, 88, 71, 0.2);
+      cursor: pointer;
+      font-size: 1.5rem;
+      z-index: 40;
+      transition: transform 0.25s ease;
+    }
+
+    .floating-gyoza:hover {
+      transform: translateY(-4px) scale(1.04);
+    }
+
+    .floating-gyoza.active {
+      animation: bounce 0.7s ease;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      30% { transform: translateY(-10px) rotate(-8deg); }
+      60% { transform: translateY(0) rotate(8deg); }
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(111, 88, 71, 0.94);
+      color: var(--white);
+      padding: 12px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.28s ease;
+      z-index: 45;
+      font-size: 0.92rem;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .hero-wrap,
+      .gallery-grid,
+      .story-grid,
+      .contact-card {
+        grid-template-columns: 1fr;
+      }
+
+      .main-visual,
+      .sub-visual {
+        min-height: 380px;
+      }
+
+      .product-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-notes {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-links {
+        justify-content: center;
+      }
+
+      .hero-card,
+      .story-card,
+      .contact-card,
+      .intro-card {
+        padding: 22px;
+      }
+
+      .product-row {
+        grid-template-columns: 1fr;
+      }
+
+      .main-visual,
+      .sub-visual,
+      .product-item {
+        min-height: 240px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="gyoza-bg"></div>
+
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <div class="brand-mark">🥟</div>
+        <div>
+          <div>NM GYOZA</div>
+          <small>Gyoza Creator Site</small>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#works">作品一蘭</a>
+        <a href="#about">プロフィール</a>
+        <a href="#contact">お問い合わせ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-wrap">
+        <div class="hero-card">
+          <div class="eyebrow">🥟 餃子を愛してやまない人物</div>
+          <h2>N餃子</h2>
+          <h1>N. M.</h1>
+          <p class="lead">
+            餃子の全てを知ってしまい、その姿・形+αに惹かれ、彼氏が餃子に嫉妬するくらい全てを餃子に捧げている。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#works">作品を見る</a>
+            <a class="btn btn-secondary" href="#contact">お仕事の相談</a>
+          </div>
+          <div class="hero-notes">
+            <div class="note">
+              <strong>大好き</strong>
+              かわいい。かわいいの権化。
+            </div>
+            <div class="note">
+              <strong>餃子</strong>
+              何かこっかなー
+            </div>
+            <div class="note">
+              <strong>作る人</strong>
+              おすとこしょうで餃子を作る。
+            </div>
+          </div>
+        </div>
+
+        <aside class="intro-card">
+          <div class="portrait">
+            <img src="6.jpg" alt="山田花子のメインイメージ" />
+            <div class="portrait-badge">Gyoza Lover / Creator</div>
+          </div>
+          <div class="mini-profile">
+            <strong style="font-size:1.05rem; display:block; margin-bottom:6px;">N・M</strong>
+            <p>
+              餃子を愛してやまない。餃子に愛を込めるかわいいいきもの。
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="works">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>作品ギャラリー</h2>
+            <p>メイン1枚、サブ1枚、その横に4つのカード</p>
+          </div>
+        </div>
+
+        <div class="gallery-card">
+          <div class="gallery-grid">
+            <article class="main-visual reveal-card">
+              <img src="2.jpg" alt="作品メイン画像" />
+              <div class="caption">
+                <span>MAIN</span>
+                <h3>ぎょずあ</h3>
+                <p>これはinstagramで引っ張ってきた画像です。</p>
+              </div>
+            </article>
+
+            <article class="sub-visual reveal-card">
+              <img src="3.jpg" alt="作品サブ画像" />
+              <div class="caption">
+                <span>SUB</span>
+                <h3>餃子</h3>
+                <p>これは餃子です。</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="product-row">
+            <article class="product-item reveal-card" data-name="しそ香る翡翠餃子">
+              <img src="4.jpg" alt="商品画像1" />
+              <div class="caption">
+                <span>PRODUCT 01</span>
+                <h4>餃子</h4>
+                <p>これも餃子ではないかもしれません</p>
+              </div>
+            </article>
+
+            <article class="product-item reveal-card" data-name="濃厚えび餃子">
+              <img src="1.jpg" alt="商品画像2" />
+              <div class="caption">
+                <span>PRODUCT 02</span>
+                <h4>餃子？ではないです。実はペンギンさんです。</h4>
+                <p>かわいい絵も好き🥰</p>
+              </div>
+            </article>
+
+            <article class="product-item reveal-card" data-name="とろけるチーズ餃子">
+              <img src="2.jpg" alt="商品画像3" />
+              <div class="caption">
+                <span>PRODUCT 03</span>
+                <h4>とろけるチーズ餃子</h4>
+                <p>画像欲しいんご</p>
+              </div>
+            </article>
+
+            <article class="product-item reveal-card" data-name="黒胡椒ビストロ餃子">
+              <img src="3.jpg" alt="商品画像4" />
+              <div class="caption">
+                <span>PRODUCT 04</span>
+                <h4>黒胡椒ビストロ餃子</h4>
+                <p>画像欲しいんご</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="steam-strip" aria-hidden="true">
+            <span>🥟 焼きたての餃子みたいに、餃子が流れる流れるぎょずあ🥟 焼きたての餃子みたいに作品がふわっと流れる回転餃子🥟 焼きたての湯気みたいに、餃子が流れる流れるぎょずあ</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container story-grid">
+        <div class="story-card">
+          <div class="section-head" style="margin-bottom:0;">
+            <div>
+              <h2>プロフィール</h2>
+              <p>餃子を単なる料理ではなく、記憶に残る表現として届けたい。</p>
+            </div>
+          </div>
+          <ul class="story-points">
+            <li>N.M. / 餃子クリエイター</li>
+            <li>テーマは「~~~~~~~~~~~餃子」</li>
+            <li>まるまるづくり、まるまるまるづくり、なに書けばいいかな？</li>
+          </ul>
+          <div class="quote">
+            餃子って、包まれているのは具だけじゃない。<br>
+            気持ちとか、包むときの会話、日常のしあわせまで入ってると思うんです。
+            それをパクパク食べます！😭
+          </div>
+        </div>
+
+        <div class="story-card">
+          <div class="section-head" style="margin-bottom:10px;">
+            <div>
+              <h2>このサイトについて</h2>
+              <p>餃子らしさをUIに落とし込むにはどうすればいいですか</p>
+            </div>
+          </div>
+          <ul class="story-points">
+            <li><strong>何かアイデアとか：</strong>やわらかい角丸と、半月みたいなやさしい配色。</li>
+            <li><strong>あったらいいな：</strong>湯気のように流れる帯アニメーション。</li>
+            <li><strong>お皿に並べてる感とか：</strong>作品を整然と並べるギャラリー設計。</li>
+            <li><strong>遊び心とか：</strong>右下の餃子ボタンを押すと、ひとことメッセージが出る感じのとか</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <div class="section-head" style="margin-bottom:0;">
+              <div>
+                <h2>お問い合わせ</h2>
+                <p>コラボ、商品制作、イベント出店などのご相談はこちら。</p>
+              </div>
+            </div>
+            <div class="contact-links">
+              <span class="pill">📮 nm@example.com</span>
+              <span class="pill">📷 Instagram / @n_m</span>
+            </div>
+          </div>
+          <a class="btn btn-primary">何かのリンクに飛ばせたり</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 nm gyoza - Gyoza Creator Site</p>
+    </div>
+  </footer>
+
+  <button class="floating-gyoza" id="gyozaButton" aria-label="餃子ボタン">🥟</button>
+  <div class="toast" id="toast">焼きたての気持ちで、今日もいい餃子を。</div>
+
+  <script>
+    const gyozaButton = document.getElementById('gyozaButton');
+    const toast = document.getElementById('toast');
+    const productItems = document.querySelectorAll('.product-item');
+    const messages = [
+      '大好き！！',
+      '押しても押しても大好き！',
+      'そしてまた大好き！！',
+      '何回でも大好き！！！'
+    ];
+
+    gyozaButton.addEventListener('click', () => {
+      const random = messages[Math.floor(Math.random() * messages.length)];
+      toast.textContent = random;
+      toast.classList.add('show');
+      gyozaButton.classList.remove('active');
+      void gyozaButton.offsetWidth;
+      gyozaButton.classList.add('active');
+
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2200);
+    });
+
+    productItems.forEach((item) => {
+      item.addEventListener('click', () => {
+        const name = item.dataset.name;
+        toast.textContent = `「${name}」をチェックしました。`; 
+        toast.classList.add('show');
+        clearTimeout(window.toastTimer);
+        window.toastTimer = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 1800);
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.animate(
+            [
+              { opacity: 0, transform: 'translateY(18px)' },
+              { opacity: 1, transform: 'translateY(0)' }
+            ],
+            {
+              duration: 650,
+              easing: 'cubic-bezier(.2,.8,.2,1)',
+              fill: 'forwards'
+            }
+          );
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16 });
+
+    document.querySelectorAll('.reveal-card').forEach((el) => {
+      el.style.opacity = '0';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
